@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Rancho de la Porcada - Experiencias Únicas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-brown: #8B4513;
+            --secondary-brown: #A0522D;
+            --sand: #F4E4C1;
+            --ocean-blue: #1E90FF;
+            --sky-blue: #87CEEB;
+            --sunset-orange: #FF8C00;
+            --gold: #FFD700;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+            --light-brown: #D2B48C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: var(--sand);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background-image: url('images/foto_hero.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6));
+        }
+        
+        .floating-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            width: 200px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .floating-logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            background-color: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .language-toggle:hover {
+            background-color: var(--white);
+            transform: scale(1.05);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-brown);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-brown);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--gold);
+        }
+        
+        /* New Section: Experience Intro */
+        .experience-intro {
+            background-color: var(--white);
+            padding: 60px 20px;
+        }
+        
+        .intro-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .intro-content {
+            flex: 1;
+        }
+        
+        .intro-image {
+            flex: 1;
+        }
+        
+        .intro-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.5s ease;
+        }
+        
+        .intro-image img:hover {
+            transform: scale(1.02);
+        }
+        
+        .intro-content h2 {
+            font-size: 2.2rem;
+            color: var(--primary-brown);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .intro-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+        
+        /* End of New Section */
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .service-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.3));
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 10px;
+        }
+        
+        .marketing-strategy {
+            background-color: var(--sky-blue);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 50px 0;
+        }
+        
+        .menu-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background-color: var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-table th, .menu-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .menu-table th {
+            background-color: var(--primary-brown);
+            color: var(--white);
+        }
+        
+        .menu-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .menu-table tr:hover {
+            background-color: var(--sand);
+        }
+        
+        .promo-image {
+            width: 100%;
+            max-width: 800px;
+            margin: 50px auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .promo-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .footer {
+            background-color: var(--primary-brown);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .experience-badge {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--text-dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .price-tag {
+            font-size: 1.2rem;
+            color: var(--primary-brown);
+            font-weight: bold;
+        }
+        
+        .gastronomic-menu {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-item-name {
+            font-size: 1.3rem;
+            color: var(--primary-brown);
+            margin-bottom: 5px;
+        }
+        
+        .profitability-analysis {
+            background-color: var(--sand);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .profit-highlight {
+            font-size: 1.5rem;
+            color: var(--primary-brown);
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        /* Nuevos estilos para la galería de imágenes */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Estilos para la sección de testimonios */
+        .testimonials {
+            background-color: var(--light-brown);
+            padding: 60px 20px;
+            margin: 40px 0;
+        }
+        
+        .testimonial-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: var(--gold);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+        
+        .testimonial-text {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-brown);
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        /* Estilos para el formulario de reserva */
+        .booking-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-brown);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-brown);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary-brown);
+        }
+        
+        /* Animación de aparición al hacer scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 40px 15px;
+            }
+            
+            .intro-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <img src="images/logo.png" alt="El Rancho de la Porcada Logo" class="floating-logo">
+        
+        <button class="language-toggle" id="languageToggle">
+            <i class="fas fa-globe"></i>
+            <span id="currentLang">ES</span>
+        </button>
+        
+        <div class="hero-content">
+            <h1 class="hero-title" data-es="El Rancho de la Porcada" data-en="The Porcada Ranch">El Rancho de la Porcada</h1>
+            <p class="hero-subtitle" data-es="Experiencias Auténticas en un Paraíso Tropical" data-en="Authentic Experiences in a Tropical Paradise">Experiencias Auténticas en un Paraíso Tropical</p>
+            <button class="btn-primary" data-es="Descubre Más" data-en="Discover More">Descubre Más</button>
+        </div>
+    </section>
+    
+    <!-- NEW SECTION: The Adventure You Always Dreamed Of -->
+    <section class="experience-intro fade-in">
+        <div class="intro-container">
+            <div class="intro-content">
+                <h2 data-es="La Aventura que Siempre Soñaste" data-en="The Adventure You Always Dreamed Of">La Aventura que Siempre Soñaste</h2>
+                <p data-es="¿Recuerdas esa sensación de infancia, esa emoción en las películas de vaqueros? En El Rancho de la Porcada, ese sueño se hace realidad. Imagina recibir el día con el frescor del amanecer, subiéndote a un coche de golf con la emoción de vivir una jornada auténtica como un vaquero. Este no es un simple paseo; es el inicio de una historia que contarás por siempre." data-en="Do you remember that childhood feeling, that excitement from cowboy movies? At El Rancho de la Porcada, that dream comes true. Imagine welcoming the day with the freshness of dawn, getting on a golf cart with the excitement of living an authentic day as a cowboy. This is not just a ride; it's the beginning of a story you will tell forever.">¿Recuerdas esa sensación de infancia, esa emoción en las películas de vaqueros? En El Rancho de la Porcada, ese sueño se hace realidad. Imagina recibir el día con el frescor del amanecer, subiéndote a un coche de golf con la emoción de vivir una jornada auténtica como un vaquero. Este no es un simple paseo; es el inicio de una historia que contarás por siempre.</p>
+                <button class="btn-primary" onclick="document.getElementById('booking-section').scrollIntoView({behavior: 'smooth'})" data-es="Reserva Tu Aventura Vaquera" data-en="Book Your Cowboy Adventure">Reserva Tu Aventura Vaquera</button>
+            </div>
+            <div class="intro-image">
+                <img src="images/AMANECER.PNG" alt="Huéspedes llegando al amanecer en un coche de golf para iniciar su aventura vaquera en El Rancho de la Porcada">
+            </div>
+        </div>
+    </section>
+    
+    <!-- Image Gallery Section -->
+    <section class="section fade-in">
+        <h2 class="section-title" data-es="Galería de Imágenes" data-en="Image Gallery">Galería de Imágenes</h2>
+        <p data-es="Sumérgete en la belleza de nuestro rancho y descubre la autenticidad de nuestras experiencias" data-en="Immerse yourself in the beauty of our ranch and discover the authenticity of our experiences">Sumérgete en la belleza de nuestro rancho y descubre la autenticidad de nuestras experiencias</p>
+        
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="images/CABALLERIZA.PNG" alt="Caballerizas de El Rancho">
+                <div class="gallery-caption" data-es="Nuestras instalaciones de primer nivel" data-en="Our first-class facilities">Nuestras instalaciones de primer nivel</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="images/VACAS.PNG" alt="Ganado Brahman">
+                <div class="gallery-caption" data-es="El majestuoso ganado Brahman" data-en="The majestic Brahman cattle">El majestuoso ganado Brahman</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="images/AMANECER.PNG" alt="Amanecer en el rancho">
+                <div class="gallery-caption" data-es="Amaneceres inolvidables" data-en="Unforgettable sunrises">Amaneceres inolvidables</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="images/CABALLERIZA.PNG" alt="Vaqueros en acción">
+                <div class="gallery-caption" data-es="Nuestros expertos vaqueros" data-en="Our expert cowboys">Nuestros expertos vaqueros</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="images/VACAS.PNG" alt="Huéspedes disfrutando">
+                <div class="gallery-caption" data-es="Creando recuerdos inolvidables" data-en="Creating unforgettable memories">Creando recuerdos inolvidables</div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="images/AMANECER.PNG" alt="Cabalgata por la playa">
+                <div class="gallery-caption" data-es="Cabalgatas inolvidables" data-en="Unforgettable horseback rides">Cabalgatas inolvidables</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Free Services Section -->
+    <section class="section fade-in">
+        <h2 class="section-title" data-es="Servicios Gratuitos" data-en="Free Services">Servicios Gratuitos</h2>
+        <p class="section-intro" data-es="Estos servicios sirven para generar fidelidad, 'vender' el estilo de vida de la isla y permitir que todos los huéspedes tengan contacto con la naturaleza sin barreras." data-en="These services serve to generate loyalty, 'sell' the island's lifestyle, and allow all guests to have contact with nature without barriers.">Estos servicios sirven para generar fidelidad, 'vender' el estilo de vida de la isla y permitir que todos los huéspedes tengan contacto con la naturaleza sin barreras.</p>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/AMANECER.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="GRATIS" data-en="FREE">GRATIS</span>
+                    <h3 class="service-title" data-es="Amanecer Llanero" data-en="Cowboy Dawn">Amanecer Llanero</h3>
+                    <p data-es="Los huéspedes pueden acercarse a los corrales al amanecer para ver el inicio de la jornada, el ordeño tradicional y el despertar del rebaño Brahman." data-en="Guests can approach the corrals at dawn to see the start of the day, traditional milking, and the awakening of the Brahman herd.">Los huéspedes pueden acercarse a los corrales al amanecer para ver el inicio de la jornada, el ordeño tradicional y el despertar del rebaño Brahman.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/CABALLERIZA.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="GRATIS" data-en="FREE">GRATIS</span>
+                    <h3 class="service-title" data-es="Visita Guiada a la Caballeriza" data-en="Guided Stable Tour">Visita Guiada a la Caballeriza</h3>
+                    <p data-es="Un recorrido por las instalaciones donde se explica la historia de los caballos de la isla, sus cuidados y se permite a los niños interactuar (bajo supervisión) con los animales." data-en="A tour of the facilities where the history of the island's horses, their care, and children are allowed to interact (under supervision) with the animals are explained.">Un recorrido por las instalaciones donde se explica la historia de los caballos de la isla, sus cuidados y se permite a los niños interactuar (bajo supervisión) con los animales.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/VACAS.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="GRATIS" data-en="FREE">GRATIS</span>
+                    <h3 class="service-title" data-es="Sesión de Fotos 'Vaquera'" data-en="'Cowgirl' Photo Session">Sesión de Fotos 'Vaquera'</h3>
+                    <p data-es="Acceso a zonas designadas del rancho con el logo de fondo y los animales para que los huéspedes se tomen fotos icónicas para sus redes sociales." data-en="Access to designated areas of the ranch with the logo in the background and the animals for guests to take iconic photos for their social networks.">Acceso a zonas designadas del rancho con el logo de fondo y los animales para que los huéspedes se tomen fotos icónicas para sus redes sociales.</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/CABALLERIZA.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="GRATIS" data-en="FREE">GRATIS</span>
+                    <h3 class="service-title" data-es="Charla de Introducción Equina" data-en="Equine Introduction Talk">Charla de Introducción Equina</h3>
+                    <p data-es="Una breve clase teórica grupal sobre el lenguaje corporal de los caballos y cómo acercarse a ellos con seguridad." data-en="A brief group theoretical class on horse body language and how to approach them safely.">Una breve clase teórica grupal sobre el lenguaje corporal de los caballos y cómo acercarse a ellos con seguridad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Premium Services Section -->
+    <section class="section fade-in">
+        <h2 class="section-title" data-es="Servicios Premium" data-en="Premium Services">Servicios Premium</h2>
+        <p class="section-intro" data-es="Estas son experiencias de alto valor que requieren personal especializado, equipo y generan una rentabilidad directa." data-en="These are high-value experiences that require specialized personnel, equipment, and generate direct profitability.">Estas son experiencias de alto valor que requieren personal especializado, equipo y generan una rentabilidad directa.</p>
+        
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/CABALLERIZA.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="PREMIUM" data-en="PREMIUM">PREMIUM</span>
+                    <h3 class="service-title" data-es="Escuela de Equitación 'Porcada'" data-en="'Porcada' Riding School">Escuela de Equitación 'Porcada'</h3>
+                    <p data-es="Clases personalizadas de 45-60 minutos para principiantes. Desde la postura básica hasta el trote controlado dentro del picadero." data-en="Personalized 45-60 minute classes for beginners. From basic posture to controlled trotting within the riding arena.">Clases personalizadas de 45-60 minutos para principiantes. Desde la postura básica hasta el trote controlado dentro del picadero.</p>
+                    <p class="price-tag">$45.00</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/VACAS.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="PREMIUM" data-en="PREMIUM">PREMIUM</span>
+                    <h3 class="service-title" data-es="Ruta del Vaquero (Cowboy Experience)" data-en="Cowboy Route (Cowboy Experience)">Ruta del Vaquero (Cowboy Experience)</h3>
+                    <p data-es="Acompañar a los vaqueros reales en el arreo de las 300 vacas Brahman. Es una actividad de 'turismo de trabajo' muy cotizada por ser auténtica." data-en="Accompany real cowboys in herding the 300 Brahman cows. It is a highly sought-after 'work tourism' activity for being authentic.">Acompañar a los vaqueros reales en el arreo de las 300 vacas Brahman. Es una actividad de 'turismo de trabajo' muy cotizada por ser auténtica.</p>
+                    <p class="price-tag">$85.00</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/AMANECER.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="PREMIUM" data-en="PREMIUM">PREMIUM</span>
+                    <h3 class="service-title" data-es="Cabalgata al Atardecer" data-en="Sunset Ride">Cabalgata al Atardecer</h3>
+                    <p data-es="Un paseo guiado por los senderos de la isla o la orilla de la playa (si el terreno lo permite) terminando con una bebida refrescante." data-en="A guided ride along the island's trails or the beach shore (if the terrain permits) ending with a refreshing drink.">Un paseo guiado por los senderos de la isla o la orilla de la playa (si el terreno lo permite) terminando con una bebida refrescante.</p>
+                    <p class="price-tag">$60.00</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/CABALLERIZA.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="PREMIUM" data-en="PREMIUM">PREMIUM</span>
+                    <h3 class="service-title" data-es="Equinoterapia o Sesiones de Relajación" data-en="Equine Therapy or Relaxation Sessions">Equinoterapia o Sesiones de Relajación</h3>
+                    <p data-es="Aprovechando la nobleza del caballo para sesiones de bienestar y conexión emocional." data-en="Taking advantage of the nobility of the horse for wellness and emotional connection sessions.">Aprovechando la nobleza del caballo para sesiones de bienestar y conexión emocional.</p>
+                    <p class="price-tag">$75.00</p>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('images/VACAS.PNG');"></div>
+                <div class="service-content">
+                    <span class="experience-badge" data-es="PREMIUM" data-en="PREMIUM">PREMIUM</span>
+                    <h3 class="service-title" data-es="'Día de Marcaje y Cuidado'" data-en="'Branding and Care Day'">'Día de Marcaje y Cuidado'</h3>
+                    <p data-es="Talleres especiales donde los huéspedes aprenden sobre el cuidado del cuero, el cepillado profesional y el ensillado (incluye un kit de recuerdo como un pañuelo o gorra de 'El Rancho')." data-en="Special workshops where guests learn about leather care, professional brushing, and saddling (includes a souvenir kit such as a bandana or cap from 'El Rancho').">Talleres especiales donde los huéspedes aprenden sobre el cuidado del cuero, el cepillado profesional y el ensillado (incluye un kit de recuerdo como un pañuelo o gorra de 'El Rancho').</p>
+                    <p class="price-tag">$55.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Booking Form Section -->
+    <section id="booking-section" class="section fade-in">
+        <h2 class="section-title" data-es="Reserva Tu Experiencia" data-en="Book Your Experience">Reserva Tu Experiencia</h2>
+        <p data-es="Completa el siguiente formulario y nos pondremos en contacto contigo para personalizar tu visita a El Rancho de la Porcada" data-en="Complete the following form and we will contact you to customize your visit to El Rancho de la Porcada">Completa el siguiente formulario y nos pondremos en contacto contigo para personalizar tu visita a El Rancho de la Porcada</p>
+        
+        <div class="booking-form">
+            <form id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name" data-es="Nombre Completo" data-en="Full Name">Nombre Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-es="Correo Electrónico" data-en="Email Address">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone" data-es="Teléfono" data-en="Phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="date" data-es="Fecha Deseada" data-en="Desired Date">Fecha Deseada</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience" data-es="Experiencia de Interés" data-en="Experience of Interest">Experiencia de Interés</label>
+                    <select id="experience" name="experience">
+                        <option value="" data-es="Selecciona una opción" data-en="Select an option">Selecciona una opción</option>
+                        <option value="amanecer" data-es="Amanecer Llanero" data-en="Cowboy Dawn">Amanecer Llanero</option>
+                        <option value="visita" data-es="Visita Guiada a la Caballeriza" data-en="Guided Stable Tour">Visita Guiada a la Caballeriza</option>
+                        <option value="escuela" data-es="Escuela de Equitación 'Porcada'" data-en="'Porcada' Riding School">Escuela de Equitación 'Porcada'</option>
+                        <option value="ruta" data-es="Ruta del Vaquero" data-en="Cowboy Route">Ruta del Vaquero</option>
+                        <option value="cabalgata" data-es="Cabalgata al Atardecer" data-en="Sunset Ride">Cabalgata al Atardecer</option>
+                        <option value="equinoterapia" data-es="Equinoterapia" data-en="Equine Therapy">Equinoterapia</option>
+                        <option value="marcaje" data-es="Día de Marcaje y Cuidado" data-en="Branding and Care Day">Día de Marcaje y Cuidado</option>
+                        <option value="paquete" data-es="Paquete Completo" data-en="Complete Package">Paquete Completo</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests" data-es="Número de Huéspedes" data-en="Number of Guests">Número de Huéspedes</label>
+                    <input type="number" id="guests" name="guests" min="1" max="20" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" data-es="Comentarios Adicionales" data-en="Additional Comments">Comentarios Adicionales</label>
+                    <textarea id="message" name="message" placeholder="Cuéntanos más sobre lo que buscas en tu experiencia..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" data-es="Enviar Solicitud" data-en="Send Request">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Promotional Image Section -->
+    <section class="section fade-in">
+        <img src="images/elrancho1.png" alt="El Rancho de la Porcada Promotional Brochure" class="promo-image">
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 El Rancho de la Porcada by Takyma Investment Pioneer</p>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+    </footer>
+    
+    <script>
+        // Language toggle functionality
+        const languageToggle = document.getElementById('languageToggle');
+        const currentLang = document.getElementById('currentLang');
+        let isEnglish = false;
+        
+        languageToggle.addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            currentLang.textContent = isEnglish ? 'EN' : 'ES';
+            document.documentElement.lang = isEnglish ? 'en' : 'es';
+            
+            // Toggle all elements with language attributes
+            document.querySelectorAll('[data-es][data-en]').forEach(element => {
+                if (isEnglish) {
+                    element.textContent = element.getAttribute('data-en');
+                } else {
+                    element.textContent = element.getAttribute('data-es');
+                }
+            });
+        });
+        
+        // Form submission handler
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const formData = new FormData(this);
+            const formValues = {};
+            formData.forEach((value, key) => {
+                formValues[key] = value;
+            });
+            
+            // Here you would normally send the data to a server
+            // For this example, we'll just show a success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'form-success';
+            successMessage.style.backgroundColor = '#4CAF50';
+            successMessage.style.color = 'white';
+            successMessage.style.padding = '15px';
+            successMessage.style.borderRadius = '5px';
+            successMessage.style.marginTop = '20px';
+            successMessage.style.textAlign = 'center';
+            
+            const messageText = isEnglish 
+                ? 'Your request has been sent successfully! We will contact you soon.' 
+                : '¡Tu solicitud ha sido enviada exitosamente! Nos pondremos en contacto contigo pronto.';
+            
+            successMessage.textContent = messageText;
+            
+            // Insert the message after the form
+            this.parentNode.appendChild(successMessage);
+            
+            // Reset the form
+            this.reset();
+            
+            // Remove the message after 5 seconds
+            setTimeout(() => {
+                successMessage.remove();
+            }, 5000);
+        });
+        
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        function checkFade() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Check on load and scroll
+        window.addEventListener('load', checkFade);
+        window.addEventListener('scroll', checkFade);
+        
+        // Set minimum date for booking form to today
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+        }
+    </script>
+</body>
+</html>
